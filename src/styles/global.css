@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@import "./theme.css";
+@import "./utilities.css";
+
+
+
+.card {
+  @apply bg-gl-300 p-4 rounded-lg shadow-md hover:scale-105 transition-transform duration-300;
+}
+
+.pageBlog{
+  & h2 {
+    @apply text-2xl font-bold my-4;
+  } 
+  
+  & a {
+    @apply text-gl-100 hover:text-gl-200 transition-colors duration-300;
+
+  }
+}

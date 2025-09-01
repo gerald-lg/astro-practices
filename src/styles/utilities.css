@@ -1,0 +1,31 @@
+@utility bg-gl-100 {
+  background-color: var(--gl-100);
+}
+
+@utility bg-gl-200 {
+  background-color: var(--gl-200);
+}
+
+@utility bg-gl-300 {
+  background-color: var(--gl-300);
+}
+
+@utility bg-gl-400 {
+  background-color: var(--gl-400);
+}
+
+@utility text-gl-100 {
+  color: var(--gl-100);
+}
+
+@utility text-gl-200 {
+  color: var(--gl-200);
+}
+
+@utility text-gl-300 {
+  color: var(--gl-300);
+}
+
+@utility text-gl-400 {
+  color: var(--gl-400);
+}

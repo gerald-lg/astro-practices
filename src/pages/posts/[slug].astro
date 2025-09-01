@@ -1,0 +1,34 @@
+---
+import type { GetStaticPaths } from "astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+
+interface Props {
+  post: CollectionEntry<'blog'>
+}
+
+export const getStaticPaths = (async () => {
+
+  const posts = await getCollection('blog');
+
+  return posts.map((post) => ({
+    params: { slug : post.slug },
+    props: { post: post }
+  }))
+
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+
+const { Content, headings } = await render(post);
+
+---
+
+<MainLayout title={ `Blog | ${post.data.title}` }>
+  <div class="max-w-5xl mx-auto pageBlog">
+    <h1 class="text-4xl font-bold mb-4">{ post.data.title }</h1>
+    <Content />
+  </div>
+</MainLayout>
