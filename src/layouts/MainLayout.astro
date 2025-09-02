@@ -1,4 +1,5 @@
 ---
+import { Footer } from '../components/shared/Footer';
 import { siteConfig } from '../conf/site-config';
 import '../styles/global.css';
 
@@ -21,6 +22,7 @@ const pageTitle = title || siteConfig.title;
 	<body>
 		<main class="bg-gl-400 mx-auto min-h-screen p-4 text-white">
 			<slot />
+			<Footer client:visible />
 		</main>
 	</body>
 </html>
