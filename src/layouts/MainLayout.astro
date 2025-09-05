@@ -17,12 +17,14 @@ const pageTitle = title || siteConfig.title;
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		
 		<title>{ pageTitle }</title>
 	</head>
-	<body>
-		<main class="bg-gl-400 mx-auto min-h-screen p-4 text-white">
+	<body class="min-h-screen flex flex-col bg-gl-400 text-white">
+		<main class="flex-1 p-4">
 			<slot />
-			<Footer client:visible />
 		</main>
+		<Footer client:visible />
 	</body>
 </html>

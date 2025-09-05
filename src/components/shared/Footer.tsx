@@ -1,32 +1,26 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect } from "react";
+import Formatter from "../../Formatter";
+import { useServerTime } from "../../hooks/useServerTime";
 
 export const Footer = () => {
-
-  const [time, setTime] = useState<number | null>(null);
-  
-  const getTime = useCallback(async () => {
-    const response = await fetch('/api/time');
-    const data = await response.json();
-    setTime(data.time);
-  }, []);
-
-  useEffect(() => {
-    getTime();
-  }, []);
-
-  const handleUpdateTime = () => {
-    setTime(null);
-    getTime();
-  };
+  const { time, loading, err, getTime } = useServerTime();
 
   return (
     <footer className="flex flex-row justify-between items-center p-4 border-t mt-8 text-white">
       <p>© {new Date().getFullYear()} Gerald Blog. All rights reserved.</p>
       <div>
-      <p>Current time: {time}</p>
-      <button onClick={handleUpdateTime}>Update time</button>
+        <p aria-live="polite">
+          Current time: {loading ? "Loading…" : err ?? (time ? Formatter.formatTime(new Date(time)) : "-")}
+        </p>
+        <button
+          type="button"
+          className="hover:text-blue-700 text-blue-500 font-bold cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          onClick={getTime}
+          disabled={loading}
+        >
+          {loading ? "Actualizando…" : "Update time"}
+        </button>
       </div>
     </footer>
   );
-}
-    
+};

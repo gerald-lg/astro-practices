@@ -7,11 +7,14 @@ import react from '@astrojs/react';
 
 import cloudflare from '@astrojs/cloudflare';
 
+import sitemap from '@astrojs/sitemap';
+
 // https://astro.build/config
 export default defineConfig({
   vite: {
     plugins: [tailwindcss()]
   },
-  integrations: [react()],
-  adapter: cloudflare()
+  integrations: [react(), sitemap()],
+  adapter: cloudflare(),
+  site: 'http://localhost:4321',
 });

@@ -59,7 +59,10 @@ export const FilterPost = (props : Props) => {
             <Card post={post} key={post.id} />
           ))
         }
-
+      </section>
+      <section className="flex flex-row justify-between items-center mt-4 text-gray-300">
+        <span>{filteredTags.length > 0 ? `Filtered by: ${filteredTags.join(', ')}` : 'No filters applied'}</span>
+        <span>Results: {filteredPost.length}</span>
       </section>
     </>
   )
